@@ -1,0 +1,2055 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DronTarget — Бойовий звіт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rubik:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* ============================================================
+   CSS VARIABLES & RESET
+============================================================ */
+:root {
+  --bg: #f0f2f5;
+  --surface: #ffffff;
+  --surface2: #f7f8fa;
+  --border: #e2e6ed;
+  --border2: #cdd3dc;
+  --text: #1a2332;
+  --text2: #4a5568;
+  --text3: #8896a8;
+  --accent: #1a56db;
+  --accent2: #1348c4;
+  --accent-light: #e8efff;
+  --danger: #e53e3e;
+  --danger-light: #fff5f5;
+  --success: #2f855a;
+  --success-light: #f0fff4;
+  --warning: #c05621;
+  --warning-light: #fffaf0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --shadow: 0 4px 12px rgba(0,0,0,.08), 0 2px 6px rgba(0,0,0,.05);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,.1), 0 4px 12px rgba(0,0,0,.06);
+  --radius: 10px;
+  --radius-lg: 16px;
+  --transition: .18s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Rubik', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   AUTH PAGES
+============================================================ */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a2332 0%, #1a3a6b 50%, #1a56db 100%);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.auth-wrapper::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(26,86,219,.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(26,86,219,.2) 0%, transparent 50%);
+}
+.auth-grid-bg {
+  position: absolute; inset: 0;
+  background-image: 
+    linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+.auth-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 36px;
+  position: relative;
+  z-index: 1;
+  animation: authIn .4s cubic-bezier(.4,0,.2,1);
+}
+@keyframes authIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.auth-logo-icon {
+  width: 42px; height: 42px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 18px;
+}
+.auth-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.auth-logo-text span { color: var(--accent); }
+.auth-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.auth-subtitle {
+  font-size: 13px;
+  color: var(--text3);
+  margin-bottom: 28px;
+}
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  margin-bottom: 7px;
+}
+.form-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface2);
+  transition: var(--transition);
+  outline: none;
+}
+.form-input:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,86,219,.1);
+}
+.form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface2);
+  transition: var(--transition);
+  outline: none;
+  resize: vertical;
+  min-height: 100px;
+}
+.form-textarea:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,86,219,.1);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border-radius: var(--radius);
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+  width: 100%;
+}
+.btn-primary:hover { background: var(--accent2); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26,86,219,.3); }
+.btn-primary:active { transform: translateY(0); }
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--border);
+}
+.btn-outline:hover { background: var(--accent-light); border-color: var(--accent); }
+.btn-ghost {
+  background: transparent;
+  color: var(--text2);
+  padding: 8px 12px;
+}
+.btn-ghost:hover { background: var(--bg); }
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+.btn-danger:hover { background: #c53030; }
+.btn-sm { padding: 7px 14px; font-size: 12px; }
+.btn-icon { padding: 9px; width: 36px; height: 36px; border-radius: 8px; }
+
+.auth-switch {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: var(--text3);
+}
+.auth-switch a {
+  color: var(--accent);
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.auth-switch a:hover { text-decoration: underline; }
+
+.auth-error {
+  background: var(--danger-light);
+  border: 1px solid #fed7d7;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--danger);
+  margin-bottom: 16px;
+  display: none;
+}
+.auth-error.show { display: block; }
+
+.register-desc {
+  background: var(--accent-light);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 24px;
+  line-height: 1.6;
+}
+
+/* ============================================================
+   APP LAYOUT
+============================================================ */
+#app { display: none; }
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.header-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.header-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: 1;
+}
+.header-logo-icon {
+  width: 36px; height: 36px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: white;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+.header-logo-text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.header-logo-text span { color: var(--accent); }
+.header-callsign {
+  font-size: 12px;
+  color: var(--text3);
+  font-weight: 500;
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+}
+.header-callsign strong { color: var(--text2); }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.nav-tabs {
+  display: flex;
+  background: var(--bg);
+  padding: 12px 20px;
+  gap: 8px;
+  max-width: 900px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ============================================================
+   NAV TABS — standalone bar
+============================================================ */
+.nav-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 60px;
+  z-index: 90;
+}
+.nav-bar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 4px;
+}
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 14px 16px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text3);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  border-bottom: 2px solid transparent;
+  transition: var(--transition);
+  font-family: 'Rubik', sans-serif;
+}
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ============================================================
+   MAIN CONTENT
+============================================================ */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+.page { display: none; }
+.page.active { display: block; animation: pageIn .25s ease; }
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   SECTIONS
+============================================================ */
+.section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.section-num {
+  width: 26px; height: 26px;
+  background: var(--accent);
+  color: white;
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text2);
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.field-group {
+  flex: 1;
+  min-width: 140px;
+}
+.field-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  margin-bottom: 6px;
+  display: block;
+}
+.field-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Rubik', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface2);
+  transition: var(--transition);
+  outline: none;
+}
+.field-input:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,86,219,.08);
+}
+select.field-input { cursor: pointer; }
+
+/* Time input */
+.time-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.time-input-wrap {
+  flex: 1;
+  position: relative;
+}
+.time-display {
+  padding: 10px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface2);
+  text-align: center;
+  letter-spacing: 2px;
+}
+.time-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.time-btn {
+  width: 34px; height: 34px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text2);
+  transition: var(--transition);
+}
+.time-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Azimuth circle */
+.azimuth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 16px;
+  transition: var(--transition);
+  flex-shrink: 0;
+  align-self: flex-end;
+  margin-bottom: 1px;
+}
+.azimuth-btn:hover { background: var(--accent-light); color: var(--accent); border-color: var(--accent); }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: var(--transition);
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  max-width: 500px;
+  padding: 28px;
+  transform: scale(.95);
+  transition: var(--transition);
+}
+.modal-overlay.show .modal { transform: scale(1); }
+.modal-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.modal-close {
+  margin-left: auto;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  font-size: 18px;
+  padding: 4px;
+  transition: var(--transition);
+}
+.modal-close:hover { color: var(--text); }
+
+/* Azimuth circle canvas */
+.az-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+#azCanvas {
+  cursor: crosshair;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+}
+.az-values {
+  display: flex;
+  gap: 20px;
+}
+.az-val {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 20px;
+  text-align: center;
+}
+.az-val-label { font-size: 11px; font-weight: 600; color: var(--text3); text-transform: uppercase; letter-spacing: .4px; }
+.az-val-num { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent); }
+.az-mode-btns { display: flex; gap: 8px; }
+.az-mode-btn {
+  padding: 7px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  font-family: 'Rubik', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  transition: var(--transition);
+}
+.az-mode-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+/* Checkboxes */
+.checkbox-group { display: flex; gap: 12px; flex-wrap: wrap; }
+.checkbox-item { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.checkbox-item input[type=checkbox] { display: none; }
+.checkbox-box {
+  width: 20px; height: 20px;
+  border: 2px solid var(--border2);
+  border-radius: 5px;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+.checkbox-item input:checked + .checkbox-box {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.checkbox-item input:checked + .checkbox-box::after { content: '✓'; font-size: 11px; font-weight: 700; }
+.checkbox-label { font-size: 13px; font-weight: 500; color: var(--text2); }
+
+/* Shooters */
+.shooters-list { display: flex; flex-direction: column; gap: 12px; }
+.shooter-row {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+.shooter-row-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.shooter-badge {
+  width: 28px; height: 28px;
+  background: var(--accent-light);
+  border: 1.5px solid var(--accent);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.shooter-name { font-size: 13px; font-weight: 600; color: var(--text); }
+.shooter-rank { font-size: 11px; color: var(--text3); }
+.shooter-inputs { display: flex; gap: 10px; }
+
+/* Report textarea */
+.report-section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.report-textarea {
+  width: 100%;
+  min-height: 180px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text);
+  background: var(--surface2);
+  resize: vertical;
+  outline: none;
+  transition: var(--transition);
+}
+.report-textarea:focus {
+  border-color: var(--accent);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,86,219,.08);
+}
+.report-actions { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.btn-copy { background: var(--success); color: white; flex: 1; }
+.btn-copy:hover { background: #276749; transform: translateY(-1px); }
+.btn-share { background: var(--surface2); color: var(--text2); border: 1.5px solid var(--border); flex: 1; }
+.btn-share:hover { background: var(--bg); }
+.btn-save-report { background: var(--accent); color: white; flex: 1; }
+.btn-save-report:hover { background: var(--accent2); transform: translateY(-1px); }
+
+/* ============================================================
+   JOURNAL PAGE
+============================================================ */
+.journal-list { display: flex; flex-direction: column; gap: 10px; }
+.journal-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text3);
+}
+.journal-empty i { font-size: 40px; margin-bottom: 12px; display: block; }
+.journal-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.journal-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-1px); }
+.journal-card-icon {
+  width: 40px; height: 40px;
+  background: var(--accent-light);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.journal-card-body { flex: 1; }
+.journal-card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.journal-card-meta { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.journal-card-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-weight: 600;
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.journal-card-badge.destroyed { background: var(--danger-light); color: var(--danger); }
+.journal-card-badge.damaged { background: var(--warning-light); color: var(--warning); }
+
+/* Report detail modal */
+.report-detail-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+/* ============================================================
+   SETTINGS PAGE
+============================================================ */
+.settings-section {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.settings-section-title {
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--text2);
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.settings-section-title i { color: var(--accent); }
+
+.shooter-settings-item {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.shooter-settings-info { flex: 1; }
+.shooter-settings-name { font-size: 14px; font-weight: 600; }
+.shooter-settings-rank { font-size: 12px; color: var(--text3); }
+.shooter-settings-actions { display: flex; gap: 6px; }
+
+.caliber-list { display: flex; flex-wrap: wrap; gap: 8px; }
+.caliber-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.caliber-tag button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font-size: 11px;
+  padding: 0;
+  line-height: 1;
+  opacity: .7;
+}
+.caliber-tag button:hover { opacity: 1; }
+
+.template-editor {
+  width: 100%;
+  min-height: 200px;
+  padding: 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  background: var(--surface2);
+  resize: vertical;
+  outline: none;
+  line-height: 1.8;
+  transition: var(--transition);
+}
+.template-editor:focus { border-color: var(--accent); background: white; box-shadow: 0 0 0 3px rgba(26,86,219,.08); }
+
+.template-vars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.template-var {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.template-var:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent); }
+
+/* ============================================================
+   TOAST
+============================================================ */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toast {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 320px;
+  animation: toastIn .3s ease;
+}
+.toast i { font-size: 15px; }
+.toast.success i { color: var(--success); }
+.toast.error i { color: var(--danger); }
+.toast.info i { color: var(--accent); }
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 600px) {
+  .section { padding: 16px; }
+  .field-row { flex-direction: column; }
+  .az-values { flex-direction: column; align-items: center; }
+  .report-actions { flex-direction: column; }
+  .auth-card { padding: 28px 20px; }
+  .modal { padding: 20px; }
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.page-title i { color: var(--accent); }
+
+/* Badge tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.tag-blue { background: var(--accent-light); color: var(--accent); }
+.tag-green { background: var(--success-light); color: var(--success); }
+.tag-red { background: var(--danger-light); color: var(--danger); }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* Spinner */
+.spinner {
+  display: inline-block;
+  width: 16px; height: 16px;
+  border: 2px solid rgba(255,255,255,.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin .6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Add input row */
+.add-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+.add-row .field-input { flex: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     AUTH SECTION
+============================================================ -->
+<div id="authSection">
+
+  <!-- LOGIN -->
+  <div class="auth-wrapper" id="loginPage">
+    <div class="auth-grid-bg"></div>
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <div class="auth-logo-text">Dron<span>Target</span></div>
+      </div>
+      <div class="auth-title">Вхід в систему</div>
+      <div class="auth-subtitle">Введіть ваші дані для доступу до системи звітування</div>
+      <div class="auth-error" id="loginError"></div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="loginEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="btn btn-primary" id="loginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Увійти
+      </button>
+      <div class="auth-switch">
+        Немає облікового запису? <a id="goToRegister">Подати заявку</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER -->
+  <div class="auth-wrapper" id="registerPage" style="display:none">
+    <div class="auth-grid-bg"></div>
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="auth-logo-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <div class="auth-logo-text">Dron<span>Target</span></div>
+      </div>
+      <div class="auth-title">Реєстрація</div>
+      <div class="register-desc">
+        <i class="fa-solid fa-shield-halved" style="color:var(--accent);margin-right:6px"></i>
+        Система обмежена для авторизованого персоналу. Заповніть форму — після перевірки адміністратор надасть доступ.
+      </div>
+      <div class="auth-error" id="registerError"></div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" id="regEmail" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Пароль</label>
+        <input class="form-input" type="password" id="regPassword" placeholder="мін. 6 символів">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Інформація про себе</label>
+        <textarea class="form-textarea" id="regInfo" placeholder="Звання, підрозділ, позивний, контакт..."></textarea>
+      </div>
+      <button class="btn btn-primary" id="registerBtn">
+        <i class="fa-solid fa-paper-plane"></i> Надіслати заявку
+      </button>
+      <div class="auth-switch">
+        Вже є акаунт? <a id="goToLogin">Увійти</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /authSection -->
+
+
+<!-- ============================================================
+     APP
+============================================================ -->
+<div id="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div class="header-logo-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <div class="header-logo-text">Dron<span>Target</span></div>
+      </div>
+      <div class="header-callsign">Пост: <strong id="callsignDisplay">—</strong></div>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-icon" onclick="switchPage('settings')" title="Налаштування">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <button class="btn btn-ghost btn-icon" onclick="logout()" title="Вихід">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <div class="nav-bar">
+    <div class="nav-bar-inner">
+      <button class="nav-tab active" data-page="report" onclick="switchPage('report')">
+        <i class="fa-solid fa-file-lines"></i> Звіт
+      </button>
+      <button class="nav-tab" data-page="journal" onclick="switchPage('journal')">
+        <i class="fa-solid fa-book"></i> Журнал
+      </button>
+      <button class="nav-tab" data-page="settings" onclick="switchPage('settings')">
+        <i class="fa-solid fa-gear"></i> Налаштування
+      </button>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <!-- ===== REPORT PAGE ===== -->
+    <div class="page active" id="page-report">
+
+      <!-- Section 1: Target type -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">1</div>
+          <div class="section-title">Тип цілі</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Оберіть тип повітряної цілі</label>
+          <select class="field-input" id="targetType" onchange="generateReport()">
+            <option value="">— оберіть ціль —</option>
+            <option value="FPV-дрон">FPV-дрон</option>
+            <option value="Шахед (Shahed)">Шахед (Shahed)</option>
+            <option value="Вертоліт">Вертоліт</option>
+            <option value="Літак">Літак</option>
+            <option value="Ракета">Ракета</option>
+            <option value="Розвідувальний БпЛА">Розвідувальний БпЛА</option>
+            <option value="Ударний БпЛА">Ударний БпЛА</option>
+            <option value="Інше">Інше</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Section 2: Time -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">2</div>
+          <div class="section-title">Час</div>
+        </div>
+        <div class="time-row">
+          <div class="time-input-wrap">
+            <div class="time-display" id="timeDisplay">--:--</div>
+          </div>
+          <div class="time-btns">
+            <button class="time-btn" onclick="adjustTime(1)" title="+1 хв"><i class="fa-solid fa-plus"></i></button>
+            <button class="time-btn" onclick="adjustTime(-1)" title="-1 хв"><i class="fa-solid fa-minus"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Height & Distance -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">3</div>
+          <div class="section-title">Висота цілі та дальність цілі</div>
+        </div>
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label">Висота (м)</label>
+            <input class="field-input" type="number" id="targetHeight" placeholder="100" min="0" oninput="generateReport()">
+          </div>
+          <div class="field-group">
+            <label class="field-label">Дальність (м)</label>
+            <input class="field-input" type="number" id="targetDistance" placeholder="500" min="0" oninput="generateReport()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Azimuth & Course -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">4</div>
+          <div class="section-title">Азимут та курс</div>
+        </div>
+        <div class="field-row" style="align-items:flex-end">
+          <div class="field-group">
+            <label class="field-label">Азимут (°)</label>
+            <input class="field-input" type="number" id="azimuthInput" placeholder="0–360" min="0" max="360" oninput="generateReport()">
+          </div>
+          <button class="azimuth-btn" onclick="openAzModal()" title="Відкрити азимутальне коло">
+            <i class="fa-solid fa-compass"></i>
+          </button>
+          <div class="field-group">
+            <label class="field-label">Курс цілі (°)</label>
+            <input class="field-input" type="number" id="courseInput" placeholder="0–360" min="0" max="360" oninput="generateReport()">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Result -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">5</div>
+          <div class="section-title">Результат ураження</div>
+        </div>
+        <div class="checkbox-group">
+          <label class="checkbox-item">
+            <input type="checkbox" id="resultDestroyed" onchange="onResultChange('destroyed')">
+            <span class="checkbox-box"></span>
+            <span class="checkbox-label">🔥 Ціль знищена</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="resultNotDestroyed" onchange="onResultChange('notDestroyed')">
+            <span class="checkbox-box"></span>
+            <span class="checkbox-label">❌ Не знищена</span>
+          </label>
+          <label class="checkbox-item">
+            <input type="checkbox" id="resultDamaged" onchange="onResultChange('damaged')">
+            <span class="checkbox-box"></span>
+            <span class="checkbox-label">💥 Пошкоджена</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Section 6: Ammo -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-num">6</div>
+          <div class="section-title">Витрата набоїв</div>
+        </div>
+        <div class="shooters-list" id="shootersList"></div>
+      </div>
+
+      <!-- Section 7: Report -->
+      <div class="report-section">
+        <div class="section-header" style="margin-bottom:14px">
+          <div class="section-num">7</div>
+          <div class="section-title">Доклад</div>
+        </div>
+        <textarea class="report-textarea" id="reportText" placeholder="Доклад згенерується автоматично після заповнення полів..."></textarea>
+        <div class="report-actions">
+          <button class="btn btn-copy" onclick="copyReport()">
+            <i class="fa-solid fa-copy"></i> Скопіювати
+          </button>
+          <button class="btn btn-share" onclick="shareReport()">
+            <i class="fa-solid fa-share-nodes"></i> Поділитися
+          </button>
+          <button class="btn btn-save-report" onclick="saveReport()">
+            <i class="fa-solid fa-floppy-disk"></i> Зберегти в журнал
+          </button>
+        </div>
+      </div>
+
+    </div><!-- /page-report -->
+
+    <!-- ===== JOURNAL PAGE ===== -->
+    <div class="page" id="page-journal">
+      <div class="page-title"><i class="fa-solid fa-book"></i> Журнал докладів</div>
+      <div class="journal-list" id="journalList">
+        <div class="journal-empty">
+          <i class="fa-regular fa-folder-open"></i>
+          Журнал порожній. Збережіть перший доклад.
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <div class="page" id="page-settings">
+      <div class="page-title"><i class="fa-solid fa-gear"></i> Налаштування</div>
+
+      <!-- Callsign -->
+      <div class="settings-section">
+        <div class="settings-section-title"><i class="fa-solid fa-radio"></i> Позивний поста</div>
+        <div class="field-row">
+          <div class="field-group">
+            <input class="field-input" type="text" id="callsignInput" placeholder="напр. БЛИСКАВКА-1">
+          </div>
+          <button class="btn btn-primary" style="flex-shrink:0;width:auto" onclick="saveCallsign()">
+            <i class="fa-solid fa-check"></i> Зберегти
+          </button>
+        </div>
+      </div>
+
+      <!-- Shooters -->
+      <div class="settings-section">
+        <div class="settings-section-title"><i class="fa-solid fa-person-rifle"></i> Стрілці</div>
+        <div id="shooterSettingsList"></div>
+        <button class="btn btn-outline" style="width:100%;margin-top:8px" onclick="openAddShooterModal()">
+          <i class="fa-solid fa-plus"></i> Додати стрілця
+        </button>
+      </div>
+
+      <!-- Calibers -->
+      <div class="settings-section">
+        <div class="settings-section-title"><i class="fa-solid fa-bullseye"></i> Калібри</div>
+        <div class="caliber-list" id="caliberList"></div>
+        <div class="add-row" style="margin-top:12px">
+          <input class="field-input" type="text" id="caliberInput" placeholder="напр. 14.5мм">
+          <button class="btn btn-primary" style="flex-shrink:0" onclick="addCaliber()">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Template -->
+      <div class="settings-section">
+        <div class="settings-section-title"><i class="fa-solid fa-file-code"></i> Шаблон доклада</div>
+        <div style="font-size:12px;color:var(--text3);margin-bottom:10px">Клікніть на змінну щоб вставити її в шаблон:</div>
+        <div class="template-vars">
+          <span class="template-var" onclick="insertVar('{ПОЗИВНИЙ}')">{ПОЗИВНИЙ}</span>
+          <span class="template-var" onclick="insertVar('{ЧАС}')">{ЧАС}</span>
+          <span class="template-var" onclick="insertVar('{ЦІЛЬ}')">{ЦІЛЬ}</span>
+          <span class="template-var" onclick="insertVar('{ВИСОТА}')">{ВИСОТА}</span>
+          <span class="template-var" onclick="insertVar('{ДАЛЬНІСТЬ}')">{ДАЛЬНІСТЬ}</span>
+          <span class="template-var" onclick="insertVar('{АЗИМУТ}')">{АЗИМУТ}</span>
+          <span class="template-var" onclick="insertVar('{КУРС}')">{КУРС}</span>
+          <span class="template-var" onclick="insertVar('{РЕЗУЛЬТАТ}')">{РЕЗУЛЬТАТ}</span>
+          <span class="template-var" onclick="insertVar('{ВИТРАТА}')">{ВИТРАТА}</span>
+        </div>
+        <textarea class="template-editor" id="templateEditor"></textarea>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-primary" onclick="saveTemplate()"><i class="fa-solid fa-floppy-disk"></i> Зберегти шаблон</button>
+          <button class="btn btn-outline" onclick="resetTemplate()"><i class="fa-solid fa-rotate-left"></i> Скинути</button>
+        </div>
+      </div>
+
+    </div><!-- /page-settings -->
+
+  </main>
+</div><!-- /app -->
+
+
+<!-- ============================================================
+     MODALS
+============================================================ -->
+
+<!-- Azimuth Modal -->
+<div class="modal-overlay" id="azModal">
+  <div class="modal" style="max-width:380px">
+    <div class="modal-title">
+      <i class="fa-solid fa-compass" style="color:var(--accent)"></i>
+      Азимутальне коло
+      <button class="modal-close" onclick="closeAzModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="az-canvas-wrap">
+      <div class="az-mode-btns">
+        <button class="az-mode-btn active" id="azModeAz" onclick="setAzMode('azimuth')">Азимут</button>
+        <button class="az-mode-btn" id="azModeCourse" onclick="setAzMode('course')">Курс</button>
+      </div>
+      <canvas id="azCanvas" width="280" height="280"></canvas>
+      <div class="az-values">
+        <div class="az-val">
+          <div class="az-val-label">Азимут</div>
+          <div class="az-val-num" id="azValDisplay">—</div>
+        </div>
+        <div class="az-val">
+          <div class="az-val-label">Курс</div>
+          <div class="az-val-num" id="courseValDisplay">—</div>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="applyAzValues()" style="width:100%">
+        <i class="fa-solid fa-check"></i> Застосувати
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Shooter Modal -->
+<div class="modal-overlay" id="addShooterModal">
+  <div class="modal">
+    <div class="modal-title">
+      <i class="fa-solid fa-person-rifle" style="color:var(--accent)"></i>
+      <span id="shooterModalTitle">Додати стрілця</span>
+      <button class="modal-close" onclick="closeAddShooterModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Прізвище</label>
+      <input class="form-input" type="text" id="shooterName" placeholder="напр. Бойко">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Звання</label>
+      <input class="form-input" type="text" id="shooterRank" placeholder="напр. Сержант">
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-primary" style="flex:1" onclick="saveShooter()">
+        <i class="fa-solid fa-floppy-disk"></i> Зберегти
+      </button>
+    </div>
+    <input type="hidden" id="shooterEditId">
+  </div>
+</div>
+
+<!-- Journal Detail Modal -->
+<div class="modal-overlay" id="journalDetailModal">
+  <div class="modal" style="max-width:580px">
+    <div class="modal-title">
+      <i class="fa-solid fa-file-lines" style="color:var(--accent)"></i>
+      <span id="journalDetailTitle">Доклад</span>
+      <button class="modal-close" onclick="closeJournalModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="report-detail-text" id="journalDetailText"></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="btn btn-copy" style="flex:1" onclick="copyDetailReport()">
+        <i class="fa-solid fa-copy"></i> Скопіювати
+      </button>
+      <button class="btn btn-danger btn-sm" onclick="deleteJournalEntry()">
+        <i class="fa-solid fa-trash"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div class="toast-container" id="toastContainer"></div>
+
+
+<!-- ============================================================
+     FIREBASE + APP SCRIPT
+============================================================ -->
+<script type="module">
+// ============================================================
+// FIREBASE CONFIG — ЗАМІНІТЬ НА СВОЇ ДАНІ З КОНСОЛІ FIREBASE
+// https://console.firebase.google.com/
+// ============================================================
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, addDoc, getDocs, deleteDoc, query, orderBy }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyB1YDrKhOXy_ygkpyRCe1VYBBIkbRqSrE4",
+    authDomain: "drontarget-e258b.firebaseapp.com",
+    projectId: "drontarget-e258b",
+    storageBucket: "drontarget-e258b.firebasestorage.app",
+    messagingSenderId: "521412769970",
+    appId: "1:521412769970:web:d5ec327302286241a931ab",
+    measurementId: "G-1MBPK4JY23"
+  };
+
+// ============================================================
+// EMAILJS CONFIG — ЗАМІНІТЬ НА СВОЇ ДАНІ З https://emailjs.com
+// ============================================================
+const EMAILJS_SERVICE_ID  = "REPLACE_WITH_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "REPLACE_WITH_TEMPLATE_ID";
+const EMAILJS_PUBLIC_KEY  = "REPLACE_WITH_PUBLIC_KEY";
+
+// ============================================================
+// INIT
+// ============================================================
+const fbApp = initializeApp(firebaseConfig);
+const auth  = getAuth(fbApp);
+const db    = getFirestore(fbApp);
+
+// Load EmailJS
+const ejsScript = document.createElement('script');
+ejsScript.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+ejsScript.onload = () => { if (window.emailjs) emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); };
+document.head.appendChild(ejsScript);
+
+// ============================================================
+// STATE
+// ============================================================
+let currentUser = null;
+let userData = {};
+let shooters = [];
+let calibers = ['7.62мм', '12.7мм', '14.5мм', '23мм', '30мм'];
+let reportTemplate = '';
+let reportTimeMin = 0;
+let azMode = 'azimuth';
+let azAzimuth = null;
+let azCourse = null;
+let currentJournalId = null;
+
+const DEFAULT_TEMPLATE = 
+`ДОКЛАД
+Пост: {ПОЗИВНИЙ}
+Час: {ЧАС}
+
+Ціль: {ЦІЛЬ}
+Висота: {ВИСОТА} м
+Дальність: {ДАЛЬНІСТЬ} м
+Азимут: {АЗИМУТ}°
+Курс цілі: {КУРС}°
+
+Результат ураження: {РЕЗУЛЬТАТ}
+
+Витрата боєприпасів:
+{ВИТРАТА}`;
+
+// ============================================================
+// AUTH
+// ============================================================
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    currentUser = user;
+    await loadUserData();
+    showApp();
+  } else {
+    currentUser = null;
+    showAuth();
+  }
+});
+
+async function loadUserData() {
+  const ref = doc(db, 'users', currentUser.uid);
+  const snap = await getDoc(ref);
+  if (snap.exists()) {
+    userData = snap.data();
+  } else {
+    userData = { callsign: '', shooters: [], calibers: [...calibers], template: DEFAULT_TEMPLATE };
+    await setDoc(ref, userData);
+  }
+  shooters  = userData.shooters  || [];
+  calibers  = userData.calibers  || calibers;
+  reportTemplate = userData.template || DEFAULT_TEMPLATE;
+  document.getElementById('callsignDisplay').textContent = userData.callsign || '—';
+  document.getElementById('callsignInput').value  = userData.callsign || '';
+  document.getElementById('templateEditor').value = reportTemplate;
+  renderShooters();
+  renderShooterSettings();
+  renderCalibers();
+  await loadJournal();
+}
+
+async function saveUserData() {
+  if (!currentUser) return;
+  const ref = doc(db, 'users', currentUser.uid);
+  await setDoc(ref, { ...userData, shooters, calibers, template: reportTemplate });
+}
+
+// login
+document.getElementById('loginBtn').addEventListener('click', async () => {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass  = document.getElementById('loginPassword').value;
+  const errEl = document.getElementById('loginError');
+  errEl.classList.remove('show');
+  try {
+    document.getElementById('loginBtn').innerHTML = '<span class="spinner"></span>';
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch(e) {
+    errEl.textContent = getFbError(e.code);
+    errEl.classList.add('show');
+    document.getElementById('loginBtn').innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Увійти';
+  }
+});
+
+// register
+document.getElementById('registerBtn').addEventListener('click', async () => {
+  const email = document.getElementById('regEmail').value.trim();
+  const pass  = document.getElementById('regPassword').value;
+  const info  = document.getElementById('regInfo').value.trim();
+  const errEl = document.getElementById('registerError');
+  errEl.classList.remove('show');
+  if (!email || !pass || !info) { errEl.textContent = 'Заповніть всі поля'; errEl.classList.add('show'); return; }
+  try {
+    document.getElementById('registerBtn').innerHTML = '<span class="spinner"></span>';
+    const cred = await createUserWithEmailAndPassword(auth, email, pass);
+    // Send email notification
+    if (window.emailjs) {
+      try {
+        await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+          to_email: 'YOUR_GMAIL@gmail.com', // ЗАМІНІТЬ НА СВІЙ EMAIL
+          from_email: email,
+          message: `Новий користувач зареєструвався:\nEmail: ${email}\nІнформація: ${info}`,
+          subject: 'DronTarget — Нова реєстрація'
+        });
+      } catch(e) { console.warn('EmailJS error:', e); }
+    }
+    await setDoc(doc(db, 'users', cred.user.uid), {
+      email, info, callsign: '', shooters: [], calibers: [...calibers], template: DEFAULT_TEMPLATE, createdAt: new Date().toISOString()
+    });
+  } catch(e) {
+    errEl.textContent = getFbError(e.code);
+    errEl.classList.add('show');
+    document.getElementById('registerBtn').innerHTML = '<i class="fa-solid fa-paper-plane"></i> Надіслати заявку';
+  }
+});
+
+function getFbError(code) {
+  const map = {
+    'auth/user-not-found': 'Користувача не знайдено',
+    'auth/wrong-password': 'Невірний пароль',
+    'auth/email-already-in-use': 'Email вже використовується',
+    'auth/weak-password': 'Пароль занадто короткий (мін. 6 символів)',
+    'auth/invalid-email': 'Некоректний email',
+    'auth/too-many-requests': 'Забагато спроб. Спробуйте пізніше',
+    'auth/invalid-credential': 'Невірний email або пароль',
+  };
+  return map[code] || 'Помилка: ' + code;
+}
+
+window.logout = async () => {
+  await signOut(auth);
+};
+
+// nav between auth pages
+document.getElementById('goToRegister').addEventListener('click', () => {
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('registerPage').style.display = 'flex';
+});
+document.getElementById('goToLogin').addEventListener('click', () => {
+  document.getElementById('registerPage').style.display = 'none';
+  document.getElementById('loginPage').style.display = 'flex';
+});
+
+function showAuth() {
+  document.getElementById('authSection').style.display = 'block';
+  document.getElementById('app').style.display = 'none';
+}
+function showApp() {
+  document.getElementById('authSection').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+}
+
+// ============================================================
+// PAGE NAVIGATION
+// ============================================================
+window.switchPage = (page) => {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+  if (page === 'journal') loadJournal();
+};
+
+// ============================================================
+// TIME
+// ============================================================
+function initTime() {
+  const now = new Date();
+  reportTimeMin = now.getHours() * 60 + now.getMinutes();
+  updateTimeDisplay();
+}
+function updateTimeDisplay() {
+  const h = Math.floor(reportTimeMin / 60) % 24;
+  const m = reportTimeMin % 60;
+  document.getElementById('timeDisplay').textContent =
+    String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0');
+  generateReport();
+}
+window.adjustTime = (delta) => {
+  reportTimeMin = (reportTimeMin + delta + 1440) % 1440;
+  updateTimeDisplay();
+};
+initTime();
+setInterval(() => {
+  const now = new Date();
+  reportTimeMin = now.getHours() * 60 + now.getMinutes();
+  updateTimeDisplay();
+}, 30000);
+
+// ============================================================
+// SHOOTERS
+// ============================================================
+function renderShooters() {
+  const list = document.getElementById('shootersList');
+  if (!shooters.length) {
+    list.innerHTML = '<div style="color:var(--text3);font-size:13px;text-align:center;padding:12px">Стрілців не додано. Додайте їх у Налаштуваннях.</div>';
+    return;
+  }
+  list.innerHTML = shooters.map((s, i) => `
+    <div class="shooter-row">
+      <div class="shooter-row-header">
+        <div class="shooter-badge">${i+1}</div>
+        <div>
+          <div class="shooter-name">${s.name || 'Стрілець ' + (i+1)}</div>
+          <div class="shooter-rank">${s.rank || ''}</div>
+        </div>
+      </div>
+      <div class="shooter-inputs">
+        <div class="field-group" style="flex:2">
+          <label class="field-label">Кількість набоїв</label>
+          <input class="field-input" type="number" id="ammo_${i}" placeholder="0" min="0" oninput="generateReport()">
+        </div>
+        <div class="field-group" style="flex:1">
+          <label class="field-label">Калібр</label>
+          <select class="field-input" id="caliber_${i}" onchange="generateReport()">
+            ${calibers.map(c => `<option value="${c}">${c}</option>`).join('')}
+          </select>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderShooterSettings() {
+  const list = document.getElementById('shooterSettingsList');
+  if (!shooters.length) {
+    list.innerHTML = '<div style="color:var(--text3);font-size:13px;margin-bottom:10px">Стрілців ще немає</div>';
+    return;
+  }
+  list.innerHTML = shooters.map((s, i) => `
+    <div class="shooter-settings-item">
+      <div class="shooter-badge">${i+1}</div>
+      <div class="shooter-settings-info">
+        <div class="shooter-settings-name">${s.name || 'Стрілець ' + (i+1)}</div>
+        <div class="shooter-settings-rank">${s.rank || 'без звання'}</div>
+      </div>
+      <div class="shooter-settings-actions">
+        <button class="btn btn-ghost btn-icon" onclick="openEditShooterModal(${i})" title="Редагувати">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button class="btn btn-ghost btn-icon" style="color:var(--danger)" onclick="deleteShooter(${i})" title="Видалити">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+window.openAddShooterModal = () => {
+  document.getElementById('shooterModalTitle').textContent = 'Додати стрілця';
+  document.getElementById('shooterName').value = '';
+  document.getElementById('shooterRank').value = '';
+  document.getElementById('shooterEditId').value = '';
+  document.getElementById('addShooterModal').classList.add('show');
+};
+window.openEditShooterModal = (i) => {
+  const s = shooters[i];
+  document.getElementById('shooterModalTitle').textContent = 'Редагувати стрілця';
+  document.getElementById('shooterName').value = s.name || '';
+  document.getElementById('shooterRank').value = s.rank || '';
+  document.getElementById('shooterEditId').value = i;
+  document.getElementById('addShooterModal').classList.add('show');
+};
+window.closeAddShooterModal = () => document.getElementById('addShooterModal').classList.remove('show');
+
+window.saveShooter = async () => {
+  const name = document.getElementById('shooterName').value.trim();
+  const rank = document.getElementById('shooterRank').value.trim();
+  const editId = document.getElementById('shooterEditId').value;
+  if (!name) { toast('Введіть прізвище', 'error'); return; }
+  if (editId !== '') {
+    shooters[parseInt(editId)] = { name, rank };
+  } else {
+    shooters.push({ name, rank });
+  }
+  await saveUserData();
+  renderShooters();
+  renderShooterSettings();
+  closeAddShooterModal();
+  toast(editId !== '' ? 'Стрілця оновлено' : 'Стрілця додано', 'success');
+};
+
+window.deleteShooter = async (i) => {
+  if (!confirm('Видалити стрілця?')) return;
+  shooters.splice(i, 1);
+  await saveUserData();
+  renderShooters();
+  renderShooterSettings();
+  toast('Стрілця видалено', 'info');
+};
+
+// ============================================================
+// CALIBERS
+// ============================================================
+function renderCalibers() {
+  const list = document.getElementById('caliberList');
+  list.innerHTML = calibers.map((c, i) => `
+    <div class="caliber-tag">
+      ${c}
+      <button onclick="removeCaliber(${i})" title="Видалити"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  `).join('');
+}
+window.addCaliber = async () => {
+  const val = document.getElementById('caliberInput').value.trim();
+  if (!val) return;
+  if (calibers.includes(val)) { toast('Такий калібр вже є', 'error'); return; }
+  calibers.push(val);
+  document.getElementById('caliberInput').value = '';
+  await saveUserData();
+  renderCalibers();
+  renderShooters();
+  toast('Калібр додано', 'success');
+};
+window.removeCaliber = async (i) => {
+  calibers.splice(i, 1);
+  await saveUserData();
+  renderCalibers();
+  renderShooters();
+};
+
+// ============================================================
+// CALLSIGN
+// ============================================================
+window.saveCallsign = async () => {
+  const val = document.getElementById('callsignInput').value.trim();
+  userData.callsign = val;
+  document.getElementById('callsignDisplay').textContent = val || '—';
+  await saveUserData();
+  toast('Позивний збережено', 'success');
+  generateReport();
+};
+
+// ============================================================
+// RESULT CHECKBOXES
+// ============================================================
+window.onResultChange = (type) => {
+  const map = { destroyed: 'resultDestroyed', notDestroyed: 'resultNotDestroyed', damaged: 'resultDamaged' };
+  const others = Object.entries(map).filter(([k]) => k !== type);
+  const checked = document.getElementById(map[type]).checked;
+  if (checked) others.forEach(([, id]) => document.getElementById(id).checked = false);
+  generateReport();
+};
+
+function getResult() {
+  if (document.getElementById('resultDestroyed').checked) return 'Ціль знищена';
+  if (document.getElementById('resultNotDestroyed').checked) return 'Ціль не знищена';
+  if (document.getElementById('resultDamaged').checked) return 'Ціль пошкоджена';
+  return '—';
+}
+
+// ============================================================
+// AZIMUTH CIRCLE
+// ============================================================
+window.openAzModal = () => {
+  document.getElementById('azModal').classList.add('show');
+  drawAzCanvas();
+};
+window.closeAzModal = () => document.getElementById('azModal').classList.remove('show');
+window.setAzMode = (mode) => {
+  azMode = mode;
+  document.getElementById('azModeAz').classList.toggle('active', mode === 'azimuth');
+  document.getElementById('azModeCourse').classList.toggle('active', mode === 'course');
+  drawAzCanvas();
+};
+
+function drawAzCanvas() {
+  const canvas = document.getElementById('azCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 140, cy = 140, r = 125;
+  ctx.clearRect(0, 0, 280, 280);
+
+  // Background circle
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI*2);
+  ctx.fillStyle = '#f7f8fa'; ctx.fill();
+  ctx.strokeStyle = '#e2e6ed'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Degree marks
+  for (let deg = 0; deg < 360; deg += 5) {
+    const rad = (deg - 90) * Math.PI / 180;
+    const isMajor = deg % 30 === 0;
+    const len = isMajor ? 14 : 7;
+    const x1 = cx + (r - 1) * Math.cos(rad);
+    const y1 = cy + (r - 1) * Math.sin(rad);
+    const x2 = cx + (r - len) * Math.cos(rad);
+    const y2 = cy + (r - len) * Math.sin(rad);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = isMajor ? '#4a5568' : '#cdd3dc';
+    ctx.lineWidth = isMajor ? 1.5 : 1; ctx.stroke();
+
+    if (isMajor) {
+      ctx.save();
+      ctx.translate(cx + (r - 26) * Math.cos(rad), cy + (r - 26) * Math.sin(rad));
+      ctx.rotate(rad + Math.PI/2);
+      ctx.font = '10px Rubik'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#4a5568';
+      const labels = {0:'С',30:'',60:'',90:'В',120:'',150:'',180:'П',210:'',240:'',270:'З',300:'',330:''};
+      ctx.fillText(labels[deg] !== undefined ? (labels[deg] || deg) : deg, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  // Draw azimuth line
+  if (azAzimuth !== null) {
+    const rad = (azAzimuth - 90) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + (r - 20) * Math.cos(rad), cy + (r - 20) * Math.sin(rad));
+    ctx.strokeStyle = '#1a56db'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + (r - 20) * Math.cos(rad), cy + (r - 20) * Math.sin(rad), 5, 0, Math.PI*2);
+    ctx.fillStyle = '#1a56db'; ctx.fill();
+  }
+
+  // Draw course line
+  if (azCourse !== null) {
+    const rad = (azCourse - 90) * Math.PI / 180;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + (r - 20) * Math.cos(rad), cy + (r - 20) * Math.sin(rad));
+    ctx.strokeStyle = '#e53e3e'; ctx.lineWidth = 2.5; ctx.setLineDash([5,4]); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(cx + (r - 20) * Math.cos(rad), cy + (r - 20) * Math.sin(rad), 5, 0, Math.PI*2);
+    ctx.fillStyle = '#e53e3e'; ctx.fill();
+  }
+
+  // Center dot
+  ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI*2);
+  ctx.fillStyle = '#1a2332'; ctx.fill();
+}
+
+document.getElementById('azCanvas').addEventListener('click', (e) => {
+  const canvas = document.getElementById('azCanvas');
+  const rect = canvas.getBoundingClientRect();
+  const scaleX = canvas.width / rect.width;
+  const scaleY = canvas.height / rect.height;
+  const x = (e.clientX - rect.left) * scaleX - 140;
+  const y = (e.clientY - rect.top)  * scaleY - 140;
+  let deg = Math.round(Math.atan2(y, x) * 180 / Math.PI + 90);
+  if (deg < 0) deg += 360;
+  if (deg >= 360) deg -= 360;
+  if (azMode === 'azimuth') {
+    azAzimuth = deg;
+    document.getElementById('azValDisplay').textContent = deg + '°';
+  } else {
+    azCourse = deg;
+    document.getElementById('courseValDisplay').textContent = deg + '°';
+  }
+  drawAzCanvas();
+});
+
+window.applyAzValues = () => {
+  if (azAzimuth !== null) document.getElementById('azimuthInput').value = azAzimuth;
+  if (azCourse !== null) document.getElementById('courseInput').value = azCourse;
+  closeAzModal();
+  generateReport();
+};
+
+// ============================================================
+// REPORT GENERATION
+// ============================================================
+window.generateReport = () => {
+  const target   = document.getElementById('targetType').value || '—';
+  const height   = document.getElementById('targetHeight').value || '—';
+  const distance = document.getElementById('targetDistance').value || '—';
+  const azimuth  = document.getElementById('azimuthInput').value || '—';
+  const course   = document.getElementById('courseInput').value || '—';
+  const result   = getResult();
+  const callsign = userData.callsign || '—';
+  const time     = document.getElementById('timeDisplay').textContent;
+
+  let ammoLines = '';
+  shooters.forEach((s, i) => {
+    const ammo = document.getElementById('ammo_' + i)?.value;
+    const cal  = document.getElementById('caliber_' + i)?.value;
+    if (ammo) {
+      const name = s.name ? `${s.rank ? s.rank + ' ' : ''}${s.name}` : `Стрілець ${i+1}`;
+      ammoLines += `  ${name}: ${ammo} набоїв (${cal || calibers[0]})\n`;
+    }
+  });
+  if (!ammoLines) ammoLines = '  —\n';
+
+  const tpl = reportTemplate || DEFAULT_TEMPLATE;
+  const report = tpl
+    .replace(/{ПОЗИВНИЙ}/g, callsign)
+    .replace(/{ЧАС}/g, time)
+    .replace(/{ЦІЛЬ}/g, target)
+    .replace(/{ВИСОТА}/g, height)
+    .replace(/{ДАЛЬНІСТЬ}/g, distance)
+    .replace(/{АЗИМУТ}/g, azimuth)
+    .replace(/{КУРС}/g, course)
+    .replace(/{РЕЗУЛЬТАТ}/g, result)
+    .replace(/{ВИТРАТА}/g, ammoLines.trimEnd());
+
+  document.getElementById('reportText').value = report;
+};
+
+// ============================================================
+// COPY & SHARE
+// ============================================================
+window.copyReport = async () => {
+  const text = document.getElementById('reportText').value;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Скопійовано в буфер обміну', 'success');
+  } catch {
+    toast('Не вдалося скопіювати', 'error');
+  }
+};
+
+window.shareReport = async () => {
+  const text = document.getElementById('reportText').value;
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: 'DronTarget — Доклад', text });
+      toast('Поділилися успішно', 'success');
+    } catch(e) { /* cancelled */ }
+  } else {
+    // Fallback: copy & prompt
+    await navigator.clipboard.writeText(text);
+    toast('Скопійовано — вставте в потрібний месенджер', 'info');
+  }
+};
+
+// ============================================================
+// JOURNAL
+// ============================================================
+window.saveReport = async () => {
+  const text = document.getElementById('reportText').value.trim();
+  if (!text || text.includes('—\n—') || !document.getElementById('targetType').value) {
+    toast('Заповніть дані доклада перед збереженням', 'error'); return;
+  }
+  const target = document.getElementById('targetType').value;
+  const time   = document.getElementById('timeDisplay').textContent;
+  const result = getResult();
+  try {
+    await addDoc(collection(db, 'users', currentUser.uid, 'reports'), {
+      target, time, result, text,
+      date: new Date().toISOString(),
+      callsign: userData.callsign || '—'
+    });
+    toast('Доклад збережено в журнал', 'success');
+    await loadJournal();
+  } catch(e) {
+    toast('Помилка збереження: ' + e.message, 'error');
+  }
+};
+
+async function loadJournal() {
+  if (!currentUser) return;
+  try {
+    const q = query(collection(db, 'users', currentUser.uid, 'reports'), orderBy('date', 'desc'));
+    const snap = await getDocs(q);
+    const entries = [];
+    snap.forEach(d => entries.push({ id: d.id, ...d.data() }));
+    renderJournal(entries);
+  } catch(e) { console.warn(e); }
+}
+
+function renderJournal(entries) {
+  const list = document.getElementById('journalList');
+  if (!entries.length) {
+    list.innerHTML = '<div class="journal-empty"><i class="fa-regular fa-folder-open"></i>Журнал порожній. Збережіть перший доклад.</div>';
+    return;
+  }
+  list.innerHTML = entries.map(e => {
+    const d = new Date(e.date);
+    const dateStr = d.toLocaleDateString('uk-UA', { day:'2-digit', month:'short', year:'numeric' });
+    const badgeClass = e.result?.includes('знищена') && !e.result.includes('не') ? 'destroyed'
+                     : e.result?.includes('пошкоджена') ? 'damaged' : '';
+    return `
+      <div class="journal-card" onclick="openJournalEntry('${e.id}','${escHtml(e.target)}','${escHtml(e.date)}','${escHtml(e.text?.replace(/'/g,"\\'").replace(/\n/g,'\\n'))}')">
+        <div class="journal-card-icon"><i class="fa-solid fa-crosshairs"></i></div>
+        <div class="journal-card-body">
+          <div class="journal-card-title">${escHtml(e.target)} — ${e.time}</div>
+          <div class="journal-card-meta">${dateStr} · ${e.callsign || '—'}</div>
+        </div>
+        <div class="journal-card-badge ${badgeClass}">${escHtml(e.result)}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+window.openJournalEntry = (id, target, dateStr, text) => {
+  currentJournalId = id;
+  document.getElementById('journalDetailTitle').textContent = target + ' — Доклад';
+  document.getElementById('journalDetailText').textContent = text.replace(/\\n/g, '\n');
+  document.getElementById('journalDetailModal').classList.add('show');
+};
+window.closeJournalModal = () => document.getElementById('journalDetailModal').classList.remove('show');
+
+window.copyDetailReport = async () => {
+  const text = document.getElementById('journalDetailText').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Скопійовано', 'success');
+  } catch { toast('Не вдалося скопіювати', 'error'); }
+};
+
+window.deleteJournalEntry = async () => {
+  if (!currentJournalId || !confirm('Видалити цей доклад?')) return;
+  try {
+    await deleteDoc(doc(db, 'users', currentUser.uid, 'reports', currentJournalId));
+    closeJournalModal();
+    toast('Доклад видалено', 'info');
+    await loadJournal();
+  } catch(e) { toast('Помилка: ' + e.message, 'error'); }
+};
+
+// ============================================================
+// TEMPLATE
+// ============================================================
+window.saveTemplate = async () => {
+  reportTemplate = document.getElementById('templateEditor').value;
+  userData.template = reportTemplate;
+  await saveUserData();
+  toast('Шаблон збережено', 'success');
+  generateReport();
+};
+window.resetTemplate = () => {
+  document.getElementById('templateEditor').value = DEFAULT_TEMPLATE;
+  reportTemplate = DEFAULT_TEMPLATE;
+  toast('Шаблон скинуто', 'info');
+  generateReport();
+};
+window.insertVar = (v) => {
+  const el = document.getElementById('templateEditor');
+  const start = el.selectionStart, end = el.selectionEnd;
+  el.value = el.value.slice(0, start) + v + el.value.slice(end);
+  el.selectionStart = el.selectionEnd = start + v.length;
+  el.focus();
+};
+
+// ============================================================
+// TOAST
+// ============================================================
+window.toast = (msg, type = 'info') => {
+  const icons = { success: 'fa-circle-check', error: 'fa-circle-xmark', info: 'fa-circle-info' };
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.innerHTML = `<i class="fa-solid ${icons[type]}"></i>${msg}`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateX(20px)'; el.style.transition = '.3s'; setTimeout(() => el.remove(), 300); }, 3000);
+};
+
+// ============================================================
+// HELPERS
+// ============================================================
+function escHtml(str) {
+  if (!str) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('show'); });
+});
+
+// Keyboard: Enter on login
+document.getElementById('loginPassword').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('loginBtn').click();
+});
+
+// Initial report generate
+generateReport();
+
+</script>
+</body>
+</html>
